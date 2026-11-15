@@ -1,0 +1,30 @@
+# --- ambiente e caches ---
+.venv*/
+__pycache__/
+*.pyc
+.ipynb_checkpoints/
+
+# --- dados (baixar do Zenodo; ver README) ---
+data/*
+!data/prepare_dataset.py
+
+# --- e-mails de entrada do predict_eml.py e sua saída (podem conter dados pessoais) ---
+emails/
+resultado_scan.csv
+
+# --- artefatos de modelo (gerados pelos scripts de treino) ---
+models/*.pkl
+models/bert_text*/
+
+# --- resultados: versionar só os resumos pequenos; caches intermediários e logs ficam de fora ---
+results/*_fold*.npz
+results/*_final.npy
+results/*.log
+results/*.err
+results/*.bak
+results/*INVALIDO*
+results/experiment_bert_seed42_backup.json
+
+# --- sistema ---
+.DS_Store
+Thumbs.db

@@ -1,0 +1,327 @@
+{
+ "42": {
+  "texto": {
+   "accuracy": 0.9703730965634633,
+   "precision_macro": 0.9698749139775732,
+   "recall_macro": 0.9700767620065439,
+   "f1_macro": 0.9699749841366585,
+   "pesos": null
+  },
+  "bert": {
+   "accuracy": 0.9896029810921471,
+   "precision_macro": 0.9896863633794682,
+   "recall_macro": 0.9892336679827183,
+   "f1_macro": 0.9894561648391889,
+   "pesos": null
+  },
+  "texto+bert": {
+   "accuracy": 0.9900170216681234,
+   "precision_macro": 0.9900458453303722,
+   "recall_macro": 0.9897129017030468,
+   "f1_macro": 0.9898772754725571,
+   "pesos": {
+    "texto": 5.14560186917331,
+    "bert": 6.35510831620898
+   }
+  },
+  "texto+url+metadados": {
+   "accuracy": 0.9763536826609007,
+   "precision_macro": 0.9757610056165851,
+   "recall_macro": 0.9763446995359508,
+   "f1_macro": 0.9760456340056634,
+   "pesos": {
+    "texto": 9.026475562847107,
+    "url": 3.6723197072449008,
+    "metadados": 2.3827620021677354
+   }
+  },
+  "bert+url+metadados": {
+   "accuracy": 0.9900630261765653,
+   "precision_macro": 0.9901309601277245,
+   "recall_macro": 0.9897216460139887,
+   "f1_macro": 0.989923149677487,
+   "pesos": {
+    "bert": 8.547434279203097,
+    "url": 3.6870937666152384,
+    "metadados": 2.706592779727116
+   }
+  },
+  "texto+bert+url+metadados": {
+   "accuracy": 0.9903850577356581,
+   "precision_macro": 0.9903434319918158,
+   "recall_macro": 0.990161740576117,
+   "f1_macro": 0.9902519553833586,
+   "pesos": {
+    "texto": 4.386455581241344,
+    "bert": 5.995627629440862,
+    "url": 3.0128909101493755,
+    "metadados": 1.8362240368225415
+   }
+  },
+  "erros_texto_vs_bert": {
+   "so_tfidf_erra": 510,
+   "so_bert_erra": 92,
+   "ambos_erram": 134
+  }
+ },
+ "7": {
+  "texto": {
+   "accuracy": 0.9702350830381378,
+   "precision_macro": 0.9699501825418065,
+   "recall_macro": 0.9696932952244992,
+   "f1_macro": 0.9698204030552342,
+   "pesos": null
+  },
+  "bert": {
+   "accuracy": 0.9898330036343561,
+   "precision_macro": 0.9900728261639891,
+   "recall_macro": 0.9893206906100602,
+   "f1_macro": 0.9896863533080587,
+   "pesos": null
+  },
+  "texto+bert": {
+   "accuracy": 0.9904310622440999,
+   "precision_macro": 0.9906281285463662,
+   "recall_macro": 0.9899756300602122,
+   "f1_macro": 0.9902940089468738,
+   "pesos": {
+    "texto": 5.279938753679876,
+    "bert": 6.246232279485752
+   }
+  },
+  "texto+url+metadados": {
+   "accuracy": 0.9766757142199936,
+   "precision_macro": 0.976352299444859,
+   "recall_macro": 0.9763626086399113,
+   "f1_macro": 0.9763574518920346,
+   "pesos": {
+    "texto": 9.055034572826356,
+    "url": 3.719819154573835,
+    "metadados": 2.3201497282184236
+   }
+  },
+  "bert+url+metadados": {
+   "accuracy": 0.9900170216681234,
+   "precision_macro": 0.9902480788398837,
+   "recall_macro": 0.9895180468761999,
+   "f1_macro": 0.9898732509757544,
+   "pesos": {
+    "bert": 8.52557516657481,
+    "url": 3.9203634400504552,
+    "metadados": 2.587509798202564
+   }
+  },
+  "texto+bert+url+metadados": {
+   "accuracy": 0.9903390532272163,
+   "precision_macro": 0.9904109904813299,
+   "recall_macro": 0.9900014425109611,
+   "f1_macro": 0.9902030621864457,
+   "pesos": {
+    "texto": 4.543394882891846,
+    "bert": 5.880213281999481,
+    "url": 3.154480021894692,
+    "metadados": 1.7162841156322235
+   }
+  },
+  "erros_texto_vs_bert": {
+   "so_tfidf_erra": 522,
+   "so_bert_erra": 96,
+   "ambos_erram": 125
+  }
+ },
+ "13": {
+  "texto": {
+   "accuracy": 0.9688549477848829,
+   "precision_macro": 0.9686203417326937,
+   "recall_macro": 0.9682185358625301,
+   "f1_macro": 0.9684161913080589,
+   "pesos": null
+  },
+  "bert": {
+   "accuracy": 0.9901550351934489,
+   "precision_macro": 0.990393967097148,
+   "recall_macro": 0.9896525324906071,
+   "f1_macro": 0.9900131410299018,
+   "pesos": null
+  },
+  "texto+bert": {
+   "accuracy": 0.9901550351934489,
+   "precision_macro": 0.9903594092219614,
+   "recall_macro": 0.9896850082950817,
+   "f1_macro": 0.9900138068563125,
+   "pesos": {
+    "texto": 5.384072061804804,
+    "bert": 6.170009318880506
+   }
+  },
+  "texto+url+metadados": {
+   "accuracy": 0.9752955789667387,
+   "precision_macro": 0.9750522626971535,
+   "recall_macro": 0.9748553734734677,
+   "f1_macro": 0.9749530424625142,
+   "pesos": {
+    "texto": 9.128474065376873,
+    "url": 3.7233482110772806,
+    "metadados": 2.3112625198942847
+   }
+  },
+  "bert+url+metadados": {
+   "accuracy": 0.9905690757694254,
+   "precision_macro": 0.990728345834667,
+   "recall_macro": 0.9901534167472519,
+   "f1_macro": 0.9904347407470188,
+   "pesos": {
+    "bert": 8.473281682902877,
+    "url": 3.8591969726629927,
+    "metadados": 2.7615747631097904
+   }
+  },
+  "texto+bert+url+metadados": {
+   "accuracy": 0.9907530938031928,
+   "precision_macro": 0.990748929000266,
+   "recall_macro": 0.9905023267676059,
+   "f1_macro": 0.990624472381582,
+   "pesos": {
+    "texto": 4.661948500391847,
+    "bert": 5.777391894380406,
+    "url": 3.0545790854051744,
+    "metadados": 1.778327970516056
+   }
+  },
+  "erros_texto_vs_bert": {
+   "so_tfidf_erra": 567,
+   "so_bert_erra": 104,
+   "ambos_erram": 110
+  }
+ },
+ "2024": {
+  "texto": {
+   "accuracy": 0.9693609973777431,
+   "precision_macro": 0.9690292507058202,
+   "recall_macro": 0.9688451614226401,
+   "f1_macro": 0.9689365143742619,
+   "pesos": null
+  },
+  "bert": {
+   "accuracy": 0.9903390532272163,
+   "precision_macro": 0.9903561290762211,
+   "recall_macro": 0.9900555688517518,
+   "f1_macro": 0.9902041369303787,
+   "pesos": null
+  },
+  "texto+bert": {
+   "accuracy": 0.9899710171596816,
+   "precision_macro": 0.9899503867375614,
+   "recall_macro": 0.9897149826602631,
+   "f1_macro": 0.989831628394158,
+   "pesos": {
+    "texto": 5.242442635875612,
+    "bert": 6.268067084719635
+   }
+  },
+  "texto+url+metadados": {
+   "accuracy": 0.9743294842894603,
+   "precision_macro": 0.9739308502442217,
+   "recall_macro": 0.9740330521223576,
+   "f1_macro": 0.9739817367465926,
+   "pesos": {
+    "texto": 9.072019721052444,
+    "url": 3.7920844684500974,
+    "metadados": 2.302511527052855
+   }
+  },
+  "bert+url+metadados": {
+   "accuracy": 0.9902010397018908,
+   "precision_macro": 0.9902215890718256,
+   "recall_macro": 0.9899102579691865,
+   "f1_macro": 0.9900640872223069,
+   "pesos": {
+    "bert": 8.53398784437776,
+    "url": 3.8544132935334843,
+    "metadados": 2.736632662208448
+   }
+  },
+  "texto+bert+url+metadados": {
+   "accuracy": 0.9899250126512398,
+   "precision_macro": 0.9898876256719643,
+   "recall_macro": 0.989684587813005,
+   "f1_macro": 0.9897853189930924,
+   "pesos": {
+    "texto": 4.526823194899582,
+    "bert": 5.879190582073585,
+    "url": 3.1451655286122704,
+    "metadados": 1.785071034015255
+   }
+  },
+  "erros_texto_vs_bert": {
+   "so_tfidf_erra": 552,
+   "so_bert_erra": 96,
+   "ambos_erram": 114
+  }
+ },
+ "99": {
+  "texto": {
+   "accuracy": 0.968302893683581,
+   "precision_macro": 0.9681731222555277,
+   "recall_macro": 0.9675398649188457,
+   "f1_macro": 0.967848548008059,
+   "pesos": null
+  },
+  "bert": {
+   "accuracy": 0.9904770667525418,
+   "precision_macro": 0.9905565425991973,
+   "recall_macro": 0.9901359281253682,
+   "f1_macro": 0.9903429122611052,
+   "pesos": null
+  },
+  "texto+bert": {
+   "accuracy": 0.9905690757694254,
+   "precision_macro": 0.9905731308729577,
+   "recall_macro": 0.990304970501466,
+   "f1_macro": 0.9904376856666507,
+   "pesos": {
+    "texto": 5.310649968672588,
+    "bert": 6.267086810352905
+   }
+  },
+  "texto+url+metadados": {
+   "accuracy": 0.9742374752725768,
+   "precision_macro": 0.9740043987650159,
+   "recall_macro": 0.9737557570646781,
+   "f1_macro": 0.9738788415595236,
+   "pesos": {
+    "texto": 9.094225392285075,
+    "url": 3.6764199415941525,
+    "metadados": 2.398327387641854
+   }
+  },
+  "bert+url+metadados": {
+   "accuracy": 0.9909831163454018,
+   "precision_macro": 0.9909984907609077,
+   "recall_macro": 0.9907192526128457,
+   "f1_macro": 0.9908573945899475,
+   "pesos": {
+    "bert": 8.541744768842715,
+    "url": 3.922207141524968,
+    "metadados": 2.6791960641761423
+   }
+  },
+  "texto+bert+url+metadados": {
+   "accuracy": 0.9912591433960528,
+   "precision_macro": 0.9912244189284773,
+   "recall_macro": 0.9910531754506088,
+   "f1_macro": 0.9911382378337558,
+   "pesos": {
+    "texto": 4.51659087930488,
+    "bert": 5.925078921208484,
+    "url": 3.083064583285345,
+    "metadados": 1.6886988417320192
+   }
+  },
+  "erros_texto_vs_bert": {
+   "so_tfidf_erra": 564,
+   "so_bert_erra": 82,
+   "ambos_erram": 125
+  }
+ }
+}

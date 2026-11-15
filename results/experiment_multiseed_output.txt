@@ -1,0 +1,189 @@
+
+===== RESULT TEXT =====
+              precision    recall  f1-score   support
+
+           0     0.9742    0.9726    0.9734     12130
+           1     0.9655    0.9675    0.9665      9607
+
+    accuracy                         0.9704     21737
+   macro avg     0.9699    0.9701    0.9700     21737
+weighted avg     0.9704    0.9704    0.9704     21737
+
+
+===== RESULT URL =====
+              precision    recall  f1-score   support
+
+           0     0.8278    0.9074    0.8658     12130
+           1     0.8670    0.7617    0.8109      9607
+
+    accuracy                         0.8430     21737
+   macro avg     0.8474    0.8346    0.8384     21737
+weighted avg     0.8451    0.8430    0.8416     21737
+
+
+===== RESULT HEADER =====
+              precision    recall  f1-score   support
+
+           0     0.6843    0.9377    0.7912     12130
+           1     0.8522    0.4537    0.5922      9607
+
+    accuracy                         0.7238     21737
+   macro avg     0.7682    0.6957    0.6917     21737
+weighted avg     0.7585    0.7238    0.7032     21737
+
+
+===== RESULT TEXT =====
+              precision    recall  f1-score   support
+
+           0     0.9724    0.9744    0.9734     12130
+           1     0.9675    0.9650    0.9663      9607
+
+    accuracy                         0.9702     21737
+   macro avg     0.9700    0.9697    0.9698     21737
+weighted avg     0.9702    0.9702    0.9702     21737
+
+
+===== RESULT URL =====
+              precision    recall  f1-score   support
+
+           0     0.8301    0.9135    0.8698     12130
+           1     0.8749    0.7639    0.8157      9607
+
+    accuracy                         0.8474     21737
+   macro avg     0.8525    0.8387    0.8427     21737
+weighted avg     0.8499    0.8474    0.8459     21737
+
+
+===== RESULT HEADER =====
+              precision    recall  f1-score   support
+
+           0     0.6885    0.9362    0.7935     12130
+           1     0.8524    0.4653    0.6020      9607
+
+    accuracy                         0.7281     21737
+   macro avg     0.7705    0.7007    0.6977     21737
+weighted avg     0.7610    0.7281    0.7088     21737
+
+
+===== RESULT TEXT =====
+              precision    recall  f1-score   support
+
+           0     0.9706    0.9737    0.9721     12130
+           1     0.9667    0.9627    0.9647      9607
+
+    accuracy                         0.9689     21737
+   macro avg     0.9686    0.9682    0.9684     21737
+weighted avg     0.9688    0.9689    0.9688     21737
+
+
+===== RESULT URL =====
+              precision    recall  f1-score   support
+
+           0     0.8291    0.9124    0.8687     12130
+           1     0.8733    0.7625    0.8141      9607
+
+    accuracy                         0.8461     21737
+   macro avg     0.8512    0.8374    0.8414     21737
+weighted avg     0.8486    0.8461    0.8446     21737
+
+
+===== RESULT HEADER =====
+              precision    recall  f1-score   support
+
+           0     0.6811    0.9368    0.7887     12130
+           1     0.8482    0.4462    0.5848      9607
+
+    accuracy                         0.7200     21737
+   macro avg     0.7647    0.6915    0.6868     21737
+weighted avg     0.7550    0.7200    0.6986     21737
+
+
+===== RESULT TEXT =====
+              precision    recall  f1-score   support
+
+           0     0.9718    0.9733    0.9726     12130
+           1     0.9662    0.9644    0.9653      9607
+
+    accuracy                         0.9694     21737
+   macro avg     0.9690    0.9688    0.9689     21737
+weighted avg     0.9694    0.9694    0.9694     21737
+
+
+===== RESULT URL =====
+              precision    recall  f1-score   support
+
+           0     0.8263    0.9089    0.8656     12130
+           1     0.8684    0.7587    0.8098      9607
+
+    accuracy                         0.8425     21737
+   macro avg     0.8473    0.8338    0.8377     21737
+weighted avg     0.8449    0.8425    0.8410     21737
+
+
+===== RESULT HEADER =====
+              precision    recall  f1-score   support
+
+           0     0.6871    0.9364    0.7926     12130
+           1     0.8519    0.4616    0.5988      9607
+
+    accuracy                         0.7266     21737
+   macro avg     0.7695    0.6990    0.6957     21737
+weighted avg     0.7600    0.7266    0.7070     21737
+
+
+===== RESULT TEXT =====
+              precision    recall  f1-score   support
+
+           0     0.9692    0.9741    0.9717     12130
+           1     0.9671    0.9610    0.9640      9607
+
+    accuracy                         0.9683     21737
+   macro avg     0.9682    0.9675    0.9678     21737
+weighted avg     0.9683    0.9683    0.9683     21737
+
+
+===== RESULT URL =====
+              precision    recall  f1-score   support
+
+           0     0.8267    0.9106    0.8667     12130
+           1     0.8706    0.7590    0.8110      9607
+
+    accuracy                         0.8436     21737
+   macro avg     0.8487    0.8348    0.8388     21737
+weighted avg     0.8461    0.8436    0.8421     21737
+
+
+===== RESULT HEADER =====
+              precision    recall  f1-score   support
+
+           0     0.6832    0.9360    0.7899     12130
+           1     0.8484    0.4521    0.5898      9607
+
+    accuracy                         0.7221     21737
+   macro avg     0.7658    0.6940    0.6899     21737
+weighted avg     0.7562    0.7221    0.7015     21737
+
+
+===== MÉDIA ± DESVIO PADRÃO POR MODELO (n=5 sementes) =====
+texto         acc=0.9694 ± 0.0009   f1_macro=0.9690 ± 0.0009
+url           acc=0.8446 ± 0.0021   f1_macro=0.8399 ± 0.0022
+metadados     acc=0.7241 ± 0.0033   f1_macro=0.6924 ± 0.0044
+ensemble      acc=0.9754 ± 0.0011   f1_macro=0.9750 ± 0.0011
+
+===== PESOS DO META-MODELO (média ± desvio padrão) =====
+texto         9.0752 ± 0.0387
+url           3.7168 ± 0.0483
+metadados     2.3430 ± 0.0442
+
+===== ABLAÇÃO (acc / f1_macro, média ± desvio padrão) =====
+texto                           acc=0.9694 ± 0.0009   f1_macro=0.9690 ± 0.0009
+texto + url                     acc=0.9744 ± 0.0011   f1_macro=0.9741 ± 0.0011
+texto + metadados               acc=0.9706 ± 0.0012   f1_macro=0.9702 ± 0.0012
+texto + url + metadados         acc=0.9754 ± 0.0011   f1_macro=0.9750 ± 0.0011
+
+===== INTERSEÇÃO DE ERROS (contagem média ± desvio padrão por semente) =====
+so_texto_erra                   262.8 ± 7.5
+texto_erra_url_acerta           443.4 ± 13.5
+texto_erra_metadados_acerta     380.0 ± 8.7
+todos_erram                     104.0 ± 9.9
+so_texto_acerta                 1290.4 ± 6.5

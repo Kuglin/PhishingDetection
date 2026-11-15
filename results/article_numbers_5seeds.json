@@ -1,0 +1,512 @@
+{
+ "42": {
+  "abl": {
+   "texto": {
+    "acc": 0.9703730965634633,
+    "f1": 0.9699749841366585,
+    "pesos": null,
+    "n_erros": 644
+   },
+   "bert": {
+    "acc": 0.9896029810921471,
+    "f1": 0.9894561648391889,
+    "pesos": null,
+    "n_erros": 226
+   },
+   "bert+url": {
+    "acc": 0.9898330036343561,
+    "f1": 0.9896895490299104,
+    "pesos": {
+     "bert": 8.7534,
+     "url": 3.7827
+    },
+    "n_erros": 221
+   },
+   "bert+metadados": {
+    "acc": 0.9897869991259144,
+    "f1": 0.9896432371685283,
+    "pesos": {
+     "bert": 9.2898,
+     "metadados": 2.8617
+    },
+    "n_erros": 222
+   },
+   "bert+url+metadados": {
+    "acc": 0.9900630261765653,
+    "f1": 0.989923149677487,
+    "pesos": {
+     "bert": 8.5474,
+     "url": 3.6871,
+     "metadados": 2.7066
+    },
+    "n_erros": 216
+   },
+   "texto+url": {
+    "acc": 0.9756636150342733,
+    "f1": 0.9753421306437839,
+    "pesos": {
+     "texto": 9.2057,
+     "url": 3.6521
+    },
+    "n_erros": 529
+   },
+   "texto+metadados": {
+    "acc": 0.971753231816718,
+    "f1": 0.9713736649998577,
+    "pesos": {
+     "texto": 9.7937,
+     "metadados": 2.5486
+    },
+    "n_erros": 614
+   },
+   "texto+url+metadados": {
+    "acc": 0.9763536826609007,
+    "f1": 0.9760456340056634,
+    "pesos": {
+     "texto": 9.0265,
+     "url": 3.6723,
+     "metadados": 2.3828
+    },
+    "n_erros": 514
+   }
+  },
+  "err": {
+   "texto": {
+    "erros": 644,
+    "recuperaveis_pct": 85.55900621118012,
+    "nenhum_corrige": 93,
+    "url_corrige": 451,
+    "meta_corrige": 373
+   },
+   "bert": {
+    "erros": 226,
+    "recuperaveis_pct": 81.41592920353983,
+    "nenhum_corrige": 42,
+    "url_corrige": 142,
+    "meta_corrige": 108
+   }
+  },
+  "lang": {
+   "en": {
+    "n": 20735,
+    "pct_maligno": 41.779599710634194,
+    "bert": 0.9894863756932722,
+    "texto": 0.9699059561128527
+   },
+   "nao_en": {
+    "n": 1002,
+    "pct_maligno": 94.2115768463074,
+    "bert": 0.9920159680638723,
+    "texto": 0.9800399201596807
+   }
+  }
+ },
+ "7": {
+  "abl": {
+   "texto": {
+    "acc": 0.9702350830381378,
+    "f1": 0.9698204030552342,
+    "pesos": null,
+    "n_erros": 647
+   },
+   "bert": {
+    "acc": 0.9898330036343561,
+    "f1": 0.9896863533080587,
+    "pesos": null,
+    "n_erros": 221
+   },
+   "bert+url": {
+    "acc": 0.9900630261765653,
+    "f1": 0.9899200300987829,
+    "pesos": {
+     "bert": 8.7141,
+     "url": 3.8922
+    },
+    "n_erros": 216
+   },
+   "bert+metadados": {
+    "acc": 0.9900630261765653,
+    "f1": 0.9899200300987829,
+    "pesos": {
+     "bert": 9.2257,
+     "metadados": 2.7418
+    },
+    "n_erros": 216
+   },
+   "bert+url+metadados": {
+    "acc": 0.9900170216681234,
+    "f1": 0.9898732509757544,
+    "pesos": {
+     "bert": 8.5256,
+     "url": 3.9204,
+     "metadados": 2.5875
+    },
+    "n_erros": 217
+   },
+   "texto+url": {
+    "acc": 0.975479597000506,
+    "f1": 0.9751406958899603,
+    "pesos": {
+     "texto": 9.2623,
+     "url": 3.6998
+    },
+    "n_erros": 533
+   },
+   "texto+metadados": {
+    "acc": 0.9719372498504854,
+    "f1": 0.9715515552054781,
+    "pesos": {
+     "texto": 9.8355,
+     "metadados": 2.5361
+    },
+    "n_erros": 610
+   },
+   "texto+url+metadados": {
+    "acc": 0.9766757142199936,
+    "f1": 0.9763574518920346,
+    "pesos": {
+     "texto": 9.055,
+     "url": 3.7198,
+     "metadados": 2.3201
+    },
+    "n_erros": 507
+   }
+  },
+  "err": {
+   "texto": {
+    "erros": 647,
+    "recuperaveis_pct": 85.16228748068006,
+    "nenhum_corrige": 96,
+    "url_corrige": 440,
+    "meta_corrige": 373
+   },
+   "bert": {
+    "erros": 221,
+    "recuperaveis_pct": 80.54298642533936,
+    "nenhum_corrige": 43,
+    "url_corrige": 139,
+    "meta_corrige": 104
+   }
+  },
+  "lang": {
+   "en": {
+    "n": 20737,
+    "pct_maligno": 41.78039253508222,
+    "bert": 0.9901142884698847,
+    "texto": 0.970198196460433
+   },
+   "nao_en": {
+    "n": 1000,
+    "pct_maligno": 94.3,
+    "bert": 0.984,
+    "texto": 0.971
+   }
+  }
+ },
+ "13": {
+  "abl": {
+   "texto": {
+    "acc": 0.9688549477848829,
+    "f1": 0.9684161913080589,
+    "pesos": null,
+    "n_erros": 677
+   },
+   "bert": {
+    "acc": 0.9901550351934489,
+    "f1": 0.9900131410299018,
+    "pesos": null,
+    "n_erros": 214
+   },
+   "bert+url": {
+    "acc": 0.9906610847863091,
+    "f1": 0.9905274310699035,
+    "pesos": {
+     "bert": 8.6765,
+     "url": 3.8484
+    },
+    "n_erros": 203
+   },
+   "bert+metadados": {
+    "acc": 0.9900170216681234,
+    "f1": 0.989873701082695,
+    "pesos": {
+     "bert": 9.2095,
+     "metadados": 2.9814
+    },
+    "n_erros": 217
+   },
+   "bert+url+metadados": {
+    "acc": 0.9905690757694254,
+    "f1": 0.9904347407470188,
+    "pesos": {
+     "bert": 8.4733,
+     "url": 3.8592,
+     "metadados": 2.7616
+    },
+    "n_erros": 205
+   },
+   "texto+url": {
+    "acc": 0.9741454662556931,
+    "f1": 0.9737826802414256,
+    "pesos": {
+     "texto": 9.322,
+     "url": 3.76
+    },
+    "n_erros": 562
+   },
+   "texto+metadados": {
+    "acc": 0.9696830289368358,
+    "f1": 0.969260657825965,
+    "pesos": {
+     "texto": 9.8751,
+     "metadados": 2.4751
+    },
+    "n_erros": 659
+   },
+   "texto+url+metadados": {
+    "acc": 0.9752955789667387,
+    "f1": 0.9749530424625142,
+    "pesos": {
+     "texto": 9.1285,
+     "url": 3.7233,
+     "metadados": 2.3113
+    },
+    "n_erros": 537
+   }
+  },
+  "err": {
+   "texto": {
+    "erros": 677,
+    "recuperaveis_pct": 83.75184638109306,
+    "nenhum_corrige": 110,
+    "url_corrige": 440,
+    "meta_corrige": 390
+   },
+   "bert": {
+    "erros": 214,
+    "recuperaveis_pct": 78.50467289719626,
+    "nenhum_corrige": 46,
+    "url_corrige": 129,
+    "meta_corrige": 103
+   }
+  },
+  "lang": {
+   "en": {
+    "n": 20756,
+    "pct_maligno": 41.85777606475236,
+    "bert": 0.9906051262285605,
+    "texto": 0.9692137213335903
+   },
+   "nao_en": {
+    "n": 981,
+    "pct_maligno": 93.67991845056065,
+    "bert": 0.9806320081549439,
+    "texto": 0.9612640163098879
+   }
+  }
+ },
+ "2024": {
+  "abl": {
+   "texto": {
+    "acc": 0.9693609973777431,
+    "f1": 0.9689365143742619,
+    "pesos": null,
+    "n_erros": 666
+   },
+   "bert": {
+    "acc": 0.9903390532272163,
+    "f1": 0.9902041369303787,
+    "pesos": null,
+    "n_erros": 210
+   },
+   "bert+url": {
+    "acc": 0.9901550351934489,
+    "f1": 0.9900175490623859,
+    "pesos": {
+     "bert": 8.7145,
+     "url": 3.8596
+    },
+    "n_erros": 214
+   },
+   "bert+metadados": {
+    "acc": 0.9902470442103326,
+    "f1": 0.9901108429963823,
+    "pesos": {
+     "bert": 9.2434,
+     "metadados": 2.9523
+    },
+    "n_erros": 212
+   },
+   "bert+url+metadados": {
+    "acc": 0.9902010397018908,
+    "f1": 0.9900640872223069,
+    "pesos": {
+     "bert": 8.534,
+     "url": 3.8544,
+     "metadados": 2.7366
+    },
+    "n_erros": 213
+   },
+   "texto+url": {
+    "acc": 0.9730413580530892,
+    "f1": 0.9726738001880836,
+    "pesos": {
+     "texto": 9.2946,
+     "url": 3.8222
+    },
+    "n_erros": 586
+   },
+   "texto+metadados": {
+    "acc": 0.9702350830381378,
+    "f1": 0.9698321955657174,
+    "pesos": {
+     "texto": 9.8294,
+     "metadados": 2.5206
+    },
+    "n_erros": 647
+   },
+   "texto+url+metadados": {
+    "acc": 0.9743294842894603,
+    "f1": 0.9739817367465926,
+    "pesos": {
+     "texto": 9.072,
+     "url": 3.7921,
+     "metadados": 2.3025
+    },
+    "n_erros": 558
+   }
+  },
+  "err": {
+   "texto": {
+    "erros": 666,
+    "recuperaveis_pct": 84.38438438438438,
+    "nenhum_corrige": 104,
+    "url_corrige": 425,
+    "meta_corrige": 389
+   },
+   "bert": {
+    "erros": 210,
+    "recuperaveis_pct": 82.38095238095238,
+    "nenhum_corrige": 37,
+    "url_corrige": 121,
+    "meta_corrige": 115
+   }
+  },
+  "lang": {
+   "en": {
+    "n": 20737,
+    "pct_maligno": 41.82379321984858,
+    "bert": 0.9905965183006221,
+    "texto": 0.9697159666296957
+   },
+   "nao_en": {
+    "n": 1000,
+    "pct_maligno": 93.4,
+    "bert": 0.985,
+    "texto": 0.962
+   }
+  }
+ },
+ "99": {
+  "abl": {
+   "texto": {
+    "acc": 0.968302893683581,
+    "f1": 0.967848548008059,
+    "pesos": null,
+    "n_erros": 689
+   },
+   "bert": {
+    "acc": 0.9904770667525418,
+    "f1": 0.9903429122611052,
+    "pesos": null,
+    "n_erros": 207
+   },
+   "bert+url": {
+    "acc": 0.9908911073285182,
+    "f1": 0.990763900534357,
+    "pesos": {
+     "bert": 8.7402,
+     "url": 3.9166
+    },
+    "n_erros": 198
+   },
+   "bert+metadados": {
+    "acc": 0.9905690757694254,
+    "f1": 0.9904366378121968,
+    "pesos": {
+     "bert": 9.274,
+     "metadados": 2.9302
+    },
+    "n_erros": 205
+   },
+   "bert+url+metadados": {
+    "acc": 0.9909831163454018,
+    "f1": 0.9908573945899475,
+    "pesos": {
+     "bert": 8.5417,
+     "url": 3.9222,
+     "metadados": 2.6792
+    },
+    "n_erros": 196
+   },
+   "texto+url": {
+    "acc": 0.9739154437134839,
+    "f1": 0.9735503004282943,
+    "pesos": {
+     "texto": 9.2833,
+     "url": 3.6968
+    },
+    "n_erros": 567
+   },
+   "texto+metadados": {
+    "acc": 0.9694070018861849,
+    "f1": 0.9689746566381724,
+    "pesos": {
+     "texto": 9.8645,
+     "metadados": 2.5273
+    },
+    "n_erros": 665
+   },
+   "texto+url+metadados": {
+    "acc": 0.9742374752725768,
+    "f1": 0.9738788415595236,
+    "pesos": {
+     "texto": 9.0942,
+     "url": 3.6764,
+     "metadados": 2.3983
+    },
+    "n_erros": 560
+   }
+  },
+  "err": {
+   "texto": {
+    "erros": 689,
+    "recuperaveis_pct": 83.01886792452831,
+    "nenhum_corrige": 117,
+    "url_corrige": 461,
+    "meta_corrige": 375
+   },
+   "bert": {
+    "erros": 207,
+    "recuperaveis_pct": 80.67632850241546,
+    "nenhum_corrige": 40,
+    "url_corrige": 128,
+    "meta_corrige": 104
+   }
+  },
+  "lang": {
+   "en": {
+    "n": 20768,
+    "pct_maligno": 41.828775038520796,
+    "bert": 0.9905142526964561,
+    "texto": 0.9682684899845917
+   },
+   "nao_en": {
+    "n": 969,
+    "pct_maligno": 94.94324045407637,
+    "bert": 0.9896800825593395,
+    "texto": 0.9690402476780186
+   }
+  }
+ }
+}

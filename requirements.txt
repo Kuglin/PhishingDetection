@@ -1,0 +1,6 @@
+# Canais TF-IDF, URL e cabeçalho, stacking e todos os experimentos que leem o cache do BERT (CPU).
+# Testado com Python 3.12 e as versões abaixo.
+numpy>=2.0            # testado: 2.5.4
+pandas>=2.2           # testado: 3.1.1
+scikit-learn>=1.5     # testado: 1.9.1
+joblib>=1.4           # testado: 1.6.0

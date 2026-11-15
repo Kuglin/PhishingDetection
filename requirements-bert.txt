@@ -1,0 +1,12 @@
+# Só para TREINAR o canal BERT (experiment_bert.py). Inclui requirements.txt.
+-r requirements.txt
+
+# PyTorch NÃO vem do PyPI padrão neste projeto:
+#   - GPU AMD no Windows (ROCm): usamos torch 2.9.1+rocm7.2.1 a partir de repo.radeon.com
+#     (ver a seção "GPU AMD" do README).
+#   - GPU NVIDIA ou CPU: instale o torch pelo seletor de https://pytorch.org
+#     (o código usa torch.cuda, que também cobre ROCm; em CPU o treino é impraticável).
+# torch==2.9.1
+
+transformers>=5.0     # testado: 5.23.0
+accelerate>=1.0       # testado: 1.15.0
