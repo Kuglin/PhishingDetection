@@ -1,17 +1,17 @@
-"""Análise completa para o TCC: todas as tabelas, para os canais secundários nas
-variantes v1 (original) e v2, com o canal de conteúdo em TF-IDF e em DistilBERT
+"""Análise completa: todas as tabelas, para os canais secundários baseline (original) e
+extended (final), com o canal de conteúdo em TF-IDF e em DistilBERT
 (lido do cache em results/), nas 5 sementes.
 
-Além do que experiment_v2.py calcula, registra por semente:
+Além do que feature_variants.py calcula, registra por semente:
   - precisão e revocação por classe de cada canal;
-  - ablação completa (conteúdo, +URL, +metadados, +ambos) e pesos, para v1 e v2;
+  - ablação completa (conteúdo, +URL, +metadados, +ambos) e pesos, para baseline e extended;
   - interseção de erros detalhada;
   - cruzamento exato entre as decisões do ensemble e as do canal de conteúdo
     (erros corrigidos e erros introduzidos pela integração);
   - efeito das mensagens de teste cujo texto também aparece no treino;
   - desempenho por idioma.
 
-Uso: python experiment_completo.py      -> results/experiment_completo.json
+Uso (na raiz do repositório): python -m experiments.full_analysis   -> results/full_analysis.json
 """
 import json
 import os
@@ -21,13 +21,18 @@ from sklearn.linear_model import LogisticRegression
 from sklearn.metrics import accuracy_score, precision_recall_fscore_support
 from sklearn.model_selection import train_test_split
 
-from experiment_multiseed import carregar_dados
-from models.features_v2 import add_v2_columns
+from baseline.header_model import train_header_model as train_header_baseline
+from baseline.url_model import train_url_model as train_url_baseline
+from common import SEEDS, carregar_dados
+from models.features import add_features
 from models.header_model import train_header_model
 from models.text_model import train_text_model
 from models.url_model import train_url_model
 
-SEEDS = [42, 7, 13, 2024, 99]
+CANAIS_SECUNDARIOS = {
+    "baseline": (train_url_baseline, train_header_baseline),
+    "extended": (train_url_model, train_header_model),
+}
 
 
 def metricas(y, pred):
@@ -43,9 +48,9 @@ def executar(df, seed):
 
     oof, tst = {}, {}
     _, _, oof["texto"], tst["texto"] = train_text_model(tr, te, seed=seed)
-    for v in ("v1", "v2"):
-        _, oof["url_" + v], tst["url_" + v] = train_url_model(tr, te, seed=seed, variant=v)
-        _, _, oof["meta_" + v], tst["meta_" + v] = train_header_model(tr, te, seed=seed, variant=v)
+    for v, (fn_url, fn_hdr) in CANAIS_SECUNDARIOS.items():
+        _, oof["url_" + v], tst["url_" + v] = fn_url(tr, te, seed=seed)
+        _, _, oof["meta_" + v], tst["meta_" + v] = fn_hdr(tr, te, seed=seed)
     d = np.load(f"results/bert_distilbert-base-uncased_L256_seed{seed}.npz")
     assert np.array_equal(d["train_index"], tr.index.to_numpy())
     assert np.array_equal(d["test_index"], te.index.to_numpy())
@@ -62,7 +67,7 @@ def executar(df, seed):
 
     res["config"] = {}
     for cont in ("texto", "bert"):
-        for v in ("v1", "v2"):
+        for v in ("baseline", "extended"):
             u, h = "url_" + v, "meta_" + v
             r = {}
             for nome, combo in (("cont+url", (cont, u)), ("cont+meta", (cont, h)), ("completo", (cont, u, h))):
@@ -90,7 +95,7 @@ def executar(df, seed):
             }
             res["config"][f"{cont}_{v}"] = r
 
-    for v in ("v1", "v2"):
+    for v in ("baseline", "extended"):
         p, pesos, b = stack(("texto", "bert", "url_" + v, "meta_" + v))
         res["config"][f"quatro_{v}"] = {**metricas(y_te, p), "pesos": pesos}
     res["texto_x_bert"] = {"so_texto": int((err["texto"] & ~err["bert"]).sum()),
@@ -119,7 +124,7 @@ def executar(df, seed):
 
 
 def main():
-    df = add_v2_columns(carregar_dados())
+    df = add_features(carregar_dados())
     dup = df.duplicated(subset=["subject", "body"], keep="first")
     grupos = df[df.duplicated(subset=["subject", "body"], keep=False)].groupby(
         ["subject", "body"], dropna=False)
@@ -141,7 +146,7 @@ def main():
         out[str(s)] = executar(df, s)
         print("semente", s, "ok", flush=True)
         os.makedirs("results", exist_ok=True)
-        with open("results/experiment_completo.json", "w") as f:
+        with open("results/full_analysis.json", "w") as f:
             json.dump(out, f, indent=1)
 
 

@@ -1,4 +1,4 @@
-"""Variáveis adicionais dos canais de URL e de cabeçalho/metadados (variante v2).
+"""Variáveis dos canais de URL e de cabeçalho/metadados, além das originais do dataset.
 
 Todas são calculadas linha a linha, sem estatística aprendida do conjunto de treino,
 então podem ser computadas uma vez sobre o dataframe inteiro sem vazamento.
@@ -23,6 +23,15 @@ URL_COLS = ["u_n_dominios", "u_frac_https", "u_ip", "u_arroba", "u_prof_caminho"
             "u_tld_len_max", "u_n_dominios_registrados", "u_len_media"]
 HEADER_COLS = ["h_html", "h_so_html", "h_n_partes", "h_grupo_anexo", "h_freemail"]
 SUBJECT_COLS = ["s_len", "s_re_fw", "s_maiusc", "s_exclam"]
+
+BASE_URL_COLS = ["url_count", "url_length_max", "url_length_avg", "url_subdom_max", "url_subdom_avg"]
+BASE_HEADER_COLS = ["attachment_count", "has_attachments", "language"]
+URL_FEATURES = BASE_URL_COLS + URL_COLS
+
+
+def header_features(include_subject=False):
+    return BASE_HEADER_COLS + HEADER_COLS + (SUBJECT_COLS if include_subject else [])
+
 
 _ATT_GROUPS = (("pdf", 1), ("word", 2), ("excel", 3), ("powerpoint", 4), ("octet", 5), ("zip", 6),
                ("image", 7), ("pgp", 8), ("vcard", 9), ("text", 10))
@@ -71,8 +80,8 @@ def _att_group(s):
     return 11
 
 
-def add_v2_columns(df):
-    """Devolve uma cópia de df com as colunas da variante v2 (idempotente)."""
+def add_features(df):
+    """Devolve uma cópia de df com as colunas da variante estendida (idempotente)."""
     if URL_COLS[0] in df.columns:
         return df
     df = df.copy()

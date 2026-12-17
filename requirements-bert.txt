@@ -1,4 +1,4 @@
-# Só para TREINAR o canal BERT (experiment_bert.py). Inclui requirements.txt.
+# Só para TREINAR o canal BERT (python -m experiments.bert). Inclui requirements.txt.
 -r requirements.txt
 
 # PyTorch NÃO vem do PyPI padrão neste projeto:

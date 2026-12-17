@@ -1,15 +1,20 @@
+"""Cinco sementes: canais de texto (TF-IDF), URL e cabeçalho, stacking com meta-features out-of-fold,
+ablação e interseção de erros.
+
+Uso (na raiz do repositório):
+    python -m experiments.multiseed                       # canais finais (estendidos)
+    python -m experiments.multiseed --channels baseline   # canais originais (linha de base)
+"""
+import argparse
+
 import numpy as np
-import pandas as pd
 
 from sklearn.model_selection import train_test_split
 from sklearn.linear_model import LogisticRegression
-from sklearn.metrics import accuracy_score, precision_recall_fscore_support
 
+from common import SEEDS, avaliar, carregar_dados
 from models.text_model import train_text_model
-from models.url_model import train_url_model
-from models.header_model import train_header_model
 
-SEEDS = [42, 7, 13, 2024, 99]
 CANAIS = ["texto", "url", "metadados"]
 COMBOS = [
     ("texto",),
@@ -19,24 +24,17 @@ COMBOS = [
 ]
 
 
-def carregar_dados():
-    df = pd.read_csv("data/meajor.csv", low_memory=False)
-    df["label"] = pd.to_numeric(df["label"], errors="coerce")
-    df = df.dropna(subset=["label"])
-    df["label"] = df["label"].astype(int)
-    df["text"] = df["subject"].fillna("") + " " + df["body"].fillna("")
-    return df
+def canais_secundarios(nome):
+    if nome == "baseline":
+        from baseline.header_model import train_header_model
+        from baseline.url_model import train_url_model
+    else:
+        from models.header_model import train_header_model
+        from models.url_model import train_url_model
+    return train_url_model, train_header_model
 
 
-def avaliar(y_true, y_pred):
-    acc = accuracy_score(y_true, y_pred)
-    p, r, f1, _ = precision_recall_fscore_support(
-        y_true, y_pred, average="macro", zero_division=0
-    )
-    return {"accuracy": acc, "precision_macro": p, "recall_macro": r, "f1_macro": f1}
-
-
-def executar_pipeline(df, seed):
+def executar_pipeline(df, seed, train_url_model, train_header_model):
     train_df, test_df = train_test_split(
         df, test_size=0.2, random_state=seed, stratify=df["label"]
     )
@@ -86,11 +84,15 @@ def executar_pipeline(df, seed):
     return metricas
 
 
-def main():
+def main(channels="extended"):
+    train_url_model, train_header_model = canais_secundarios(channels)
     df = carregar_dados()
-    resultados = [executar_pipeline(df, s) for s in SEEDS]
+    if channels != "baseline":
+        from models.features import add_features
+        df = add_features(df)   # estático por linha: sem vazamento entre treino e teste
+    resultados = [executar_pipeline(df, s, train_url_model, train_header_model) for s in SEEDS]
 
-    print("\n===== MÉDIA ± DESVIO PADRÃO POR MODELO (n=%d sementes) =====" % len(SEEDS))
+    print("\n===== MÉDIA ± DESVIO PADRÃO POR MODELO (n=%d sementes, canais: %s) =====" % (len(SEEDS), channels))
     for modelo in CANAIS + ["ensemble"]:
         acc = [r[modelo]["accuracy"] for r in resultados]
         f1 = [r[modelo]["f1_macro"] for r in resultados]
@@ -123,4 +125,6 @@ def main():
 
 
 if __name__ == "__main__":
-    main()
+    ap = argparse.ArgumentParser()
+    ap.add_argument("--channels", choices=["baseline", "extended"], default="extended")
+    main(ap.parse_args().channels)

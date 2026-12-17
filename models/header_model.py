@@ -1,17 +1,16 @@
-def train_header_model(train_df, test_df, seed=42, variant="v1"):
-    """variant="v1": anexos + idioma; "v2": acrescenta tipos de conteúdo, grupo do anexo e
-    bandeira de e-mail gratuito; "v2s": v2 mais variáveis do assunto (ver models/features_v2.py)."""
-    import pandas as pd
+def train_header_model(train_df, test_df, seed=42, include_subject=False):
+    """Canal de cabeçalho/metadados (versão final): anexos e idioma do dataset mais tipos de
+    conteúdo, grupo do anexo e bandeira de e-mail gratuito (models/features.py).
+    include_subject=True acrescenta variáveis do assunto (não usado na configuração final, pois
+    repetem informação do canal de texto). A versão só com anexos + idioma está em
+    baseline/header_model.py."""
     from sklearn.ensemble import RandomForestClassifier
     from sklearn.model_selection import cross_val_predict, StratifiedKFold
     from sklearn.metrics import classification_report
 
-    extra = []
-    if variant in ("v2", "v2s"):
-        from models.features_v2 import HEADER_COLS, SUBJECT_COLS, add_v2_columns
-        train_df, test_df = add_v2_columns(train_df), add_v2_columns(test_df)
-        extra = HEADER_COLS + (SUBJECT_COLS if variant == "v2s" else [])
+    from models.features import add_features, header_features
 
+    train_df, test_df = add_features(train_df), add_features(test_df)
     train_df = train_df.copy()
     test_df = test_df.copy()
 
@@ -23,11 +22,7 @@ def train_header_model(train_df, test_df, seed=42, variant="v1"):
     train_df["language"] = train_df["language"].map(language_map).fillna(-1).astype(int)
     test_df["language"] = test_df["language"].map(language_map).fillna(-1).astype(int)
 
-    features = [
-        "attachment_count",
-        "has_attachments",
-        "language"
-    ] + extra
+    features = header_features(include_subject)
 
     X_train = train_df[features].fillna(0)
     X_test = test_df[features].fillna(0)
@@ -47,7 +42,6 @@ def train_header_model(train_df, test_df, seed=42, variant="v1"):
 
     print("\n===== RESULT HEADER =====")
     print(classification_report(test_df["label"], y_pred, digits=4))
-
 
     return (
         model,

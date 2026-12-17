@@ -1,21 +1,15 @@
-def train_url_model(train_df, test_df, seed=42, variant="v1"):
-    """variant="v1": as 5 estatísticas originais; "v2": acrescenta variáveis estruturais
-    das URLs (ver models/features_v2.py)."""
+def train_url_model(train_df, test_df, seed=42):
+    """Canal de URL (versão final): as 5 estatísticas de URL do dataset mais as variáveis
+    estruturais de models/features.py. A versão só com as 5 estatísticas originais está em
+    baseline/url_model.py."""
     from sklearn.ensemble import RandomForestClassifier
     from sklearn.model_selection import cross_val_predict, StratifiedKFold
     from sklearn.metrics import classification_report
 
-    features = [
-        "url_count",
-        "url_length_max",
-        "url_length_avg",
-        "url_subdom_max",
-        "url_subdom_avg"
-    ]
-    if variant == "v2":
-        from models.features_v2 import URL_COLS, add_v2_columns
-        train_df, test_df = add_v2_columns(train_df), add_v2_columns(test_df)
-        features = features + URL_COLS
+    from models.features import URL_FEATURES, add_features
+
+    train_df, test_df = add_features(train_df), add_features(test_df)
+    features = URL_FEATURES
 
     X_train = train_df[features].fillna(0)
     X_test = test_df[features].fillna(0)

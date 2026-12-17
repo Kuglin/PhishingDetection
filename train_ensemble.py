@@ -1,27 +1,24 @@
-import pandas as pd
-import numpy as np
+"""Treina e salva o pipeline final (canais estendidos, semente 42) em models/*.pkl.
+
+Uso (na raiz do repositório): python train_ensemble.py
+"""
 import joblib
+import numpy as np
 
 from sklearn.model_selection import train_test_split
 from sklearn.linear_model import LogisticRegression
 from sklearn.metrics import classification_report
 
+from common import carregar_dados
+from models.features import add_features
+from models.header_model import train_header_model
 from models.text_model import train_text_model
 from models.url_model import train_url_model
-from models.header_model import train_header_model
-
-# CARREGAR DADOS
-url = "https://zenodo.org/records/18471483/files/meajor_cleaned_preprocessed.csv?download=1"
-# df = pd.read_csv(url, low_memory=False)
-df = pd.read_csv("data/meajor.csv")
-
-# LIMPEZA
-df["label"] = pd.to_numeric(df["label"], errors="coerce")
-df = df.dropna(subset=["label"])
-df["label"] = df["label"].astype(int)
-df["text"] = df["subject"].fillna("") + " " + df["body"].fillna("")
 
 SEED = 42
+
+# CARREGAR DADOS (data/meajor.csv; ver README)
+df = add_features(carregar_dados())
 
 # SPLIT ÚNICO (estratificado por classe)
 train_df, test_df = train_test_split(
@@ -33,20 +30,11 @@ text_model, vectorizer, text_train, text_test = train_text_model(train_df, test_
 url_model, url_train, url_test = train_url_model(train_df, test_df, seed=SEED)
 header_model, language_map, header_train, header_test = train_header_model(train_df, test_df, seed=SEED)
 
-# STACKING
-X_train_meta = np.vstack([
-    text_train,
-    url_train,
-    header_train
-]).T
+# STACKING (meta-features de treino out-of-fold)
+X_train_meta = np.vstack([text_train, url_train, header_train]).T
+X_test_meta = np.vstack([text_test, url_test, header_test]).T
 
-X_test_meta = np.vstack([
-    text_test,
-    url_test,
-    header_test
-]).T
-
-#  META-MODEL
+# META-MODEL
 meta_model = LogisticRegression(random_state=SEED)
 meta_model.fit(X_train_meta, train_df["label"])
 

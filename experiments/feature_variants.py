@@ -1,7 +1,10 @@
-"""Compara as variantes v1 (original) e v2/v2s (variáveis extras) dos canais de URL e cabeçalho,
-com TF-IDF e com BERT (lido do cache em results/), nas 5 sementes.
+"""Compara os canais de URL e cabeçalho originais (baseline) com os estendidos (final) e com a
+variante estendida + assunto, usando TF-IDF e BERT (lido do cache em results/), nas 5 sementes.
 
-Uso: python experiment_v2.py            (sementes padrão)
+Uso (na raiz do repositório):
+    python -m experiments.feature_variants            # sementes padrão
+    python -m experiments.feature_variants 42 7       # sementes escolhidas
+Saída: results/feature_variants.json
 """
 import json
 import os
@@ -11,23 +14,24 @@ import numpy as np
 from sklearn.linear_model import LogisticRegression
 from sklearn.model_selection import train_test_split
 
-from experiment_multiseed import carregar_dados, avaliar
-from models.features_v2 import add_v2_columns
+from baseline.header_model import train_header_model as train_header_baseline
+from baseline.url_model import train_url_model as train_url_baseline
+from common import SEEDS, avaliar, carregar_dados
+from models.features import add_features
 from models.header_model import train_header_model
 from models.text_model import train_text_model
 from models.url_model import train_url_model
 
-SEEDS = [42, 7, 13, 2024, 99]
 COMBOS = [
-    ("url1",), ("url2",), ("hdr1",), ("hdr2",), ("hdr2s",),
-    ("texto", "url1", "hdr1"),      # linha de base original
-    ("texto", "url2", "hdr2"),
-    ("texto", "url2", "hdr2s"),
-    ("bert", "url1", "hdr1"),       # linha de base original com BERT
-    ("bert", "url2"),
-    ("bert", "hdr2"),
-    ("bert", "url2", "hdr2"),
-    ("bert", "url2", "hdr2s"),
+    ("url_baseline",), ("url_extended",), ("hdr_baseline",), ("hdr_extended",), ("hdr_extended_subject",),
+    ("texto", "url_baseline", "hdr_baseline"),      # linha de base original
+    ("texto", "url_extended", "hdr_extended"),
+    ("texto", "url_extended", "hdr_extended_subject"),
+    ("bert", "url_baseline", "hdr_baseline"),       # linha de base original com BERT
+    ("bert", "url_extended"),
+    ("bert", "hdr_extended"),
+    ("bert", "url_extended", "hdr_extended"),
+    ("bert", "url_extended", "hdr_extended_subject"),
 ]
 
 
@@ -37,10 +41,12 @@ def executar(df, seed):
 
     oof, tst = {}, {}
     _, _, oof["texto"], tst["texto"] = train_text_model(tr, te, seed=seed)
-    _, oof["url1"], tst["url1"] = train_url_model(tr, te, seed=seed, variant="v1")
-    _, oof["url2"], tst["url2"] = train_url_model(tr, te, seed=seed, variant="v2")
-    for nome, var in (("hdr1", "v1"), ("hdr2", "v2"), ("hdr2s", "v2s")):
-        _, _, oof[nome], tst[nome] = train_header_model(tr, te, seed=seed, variant=var)
+    _, oof["url_baseline"], tst["url_baseline"] = train_url_baseline(tr, te, seed=seed)
+    _, oof["url_extended"], tst["url_extended"] = train_url_model(tr, te, seed=seed)
+    _, _, oof["hdr_baseline"], tst["hdr_baseline"] = train_header_baseline(tr, te, seed=seed)
+    _, _, oof["hdr_extended"], tst["hdr_extended"] = train_header_model(tr, te, seed=seed)
+    _, _, oof["hdr_extended_subject"], tst["hdr_extended_subject"] = train_header_model(
+        tr, te, seed=seed, include_subject=True)
     d = np.load(f"results/bert_distilbert-base-uncased_L256_seed{seed}.npz")
     assert np.array_equal(d["train_index"], tr.index.to_numpy()) and np.array_equal(d["test_index"], te.index.to_numpy())
     oof["bert"], tst["bert"] = d["oof"], d["test"]
@@ -56,9 +62,9 @@ def executar(df, seed):
         met = avaliar(y_te, pred)
         res["+".join(combo)] = {**met, "pesos": pesos, "n_erros": int((pred != y_te).sum())}
 
-    # interseção de erros com o canal de conteúdo = BERT, usando a versão v2 dos canais fracos
+    # interseção de erros com o canal de conteúdo = BERT, para os canais secundários baseline e extended
     err = {c: (tst[c] >= 0.5).astype(int) != y_te for c in tst}
-    for versao, (u, h) in {"v1": ("url1", "hdr1"), "v2": ("url2", "hdr2")}.items():
+    for versao, (u, h) in {"baseline": ("url_baseline", "hdr_baseline"), "extended": ("url_extended", "hdr_extended")}.items():
         for cont in ("texto", "bert"):
             e = err[cont]
             T = int(e.sum())
@@ -70,13 +76,13 @@ def executar(df, seed):
 
 def main():
     seeds = [int(s) for s in sys.argv[1:]] or SEEDS
-    df = add_v2_columns(carregar_dados())   # estatico por linha: sem vazamento
+    df = add_features(carregar_dados())   # estatico por linha: sem vazamento
     out = {}
     for s in seeds:
         out[s] = executar(df, s)
         print("semente", s, "ok", flush=True)
         os.makedirs("results", exist_ok=True)
-        with open("results/experiment_v2.json", "w") as f:
+        with open("results/feature_variants.json", "w") as f:
             json.dump(out, f, indent=1)
 
     sd = lambda v: np.std(v, ddof=1) if len(v) > 1 else float("nan")
@@ -94,17 +100,17 @@ def main():
         print(f"{a:22s} vs {b:22s} dF1={d.mean():+.3f} pp (dp {sd(d):.3f}) erros evitados={e.mean():+.1f} {e.tolist()}")
 
     print("\n===== ganhos pareados =====")
-    par("texto+url2+hdr2", "texto+url1+hdr1")
-    par("bert+url2+hdr2", "bert+url1+hdr1")
-    par("bert+url2+hdr2s", "bert+url2+hdr2")
-    par("bert+url2+hdr2", "bert+url2")
-    par("bert+url2+hdr2", "bert+hdr2")
+    par("texto+url_extended+hdr_extended", "texto+url_baseline+hdr_baseline")
+    par("bert+url_extended+hdr_extended", "bert+url_baseline+hdr_baseline")
+    par("bert+url_extended+hdr_extended_subject", "bert+url_extended+hdr_extended")
+    par("bert+url_extended+hdr_extended", "bert+url_extended")
+    par("bert+url_extended+hdr_extended", "bert+hdr_extended")
 
     print("\n===== interseção de erros (média por semente) =====")
-    for k in ("inter_texto_v1", "inter_texto_v2", "inter_bert_v1", "inter_bert_v2"):
+    for k in ("inter_texto_baseline", "inter_texto_extended", "inter_bert_baseline", "inter_bert_extended"):
         r = [out[s][k]["recuperaveis_pct"] for s in seeds]
         n = [out[s][k]["nenhum_corrige"] for s in seeds]
-        print(f"{k:16s} recuperáveis={np.mean(r):.1f}% ± {sd(r):.1f}   nenhum corrige={np.mean(n):.1f} ± {sd(n):.1f}")
+        print(f"{k:22s} recuperáveis={np.mean(r):.1f}% ± {sd(r):.1f}   nenhum corrige={np.mean(n):.1f} ± {sd(n):.1f}")
 
 
 if __name__ == "__main__":

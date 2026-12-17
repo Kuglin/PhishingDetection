@@ -1,16 +1,23 @@
+"""Canal BERT (DistilBERT ajustado) nas sementes indicadas e combinações com os demais canais.
+Cada semente exige 6 ajustes na GPU (~2 h); o resultado fica em cache em results/ e a execução
+retoma de onde parou.
+
+Uso (na raiz do repositório):
+    python -m experiments.bert 42 7 13 2024 99                     # canais finais (estendidos)
+    python -m experiments.bert 42 --channels baseline              # canais originais
+"""
+import argparse
 import json
 import os
-import sys
 
 import numpy as np
 from sklearn.linear_model import LogisticRegression
 from sklearn.model_selection import train_test_split
 
-from experiment_multiseed import carregar_dados, avaliar
+from common import avaliar, carregar_dados
+from experiments.multiseed import canais_secundarios
 from models.bert_model import get_bert_probs
-from models.header_model import train_header_model
 from models.text_model import train_text_model
-from models.url_model import train_url_model
 
 COMBOS = [
     ("texto",),
@@ -22,7 +29,8 @@ COMBOS = [
 ]
 
 
-def executar(df, seed):
+def executar(df, seed, channels):
+    train_url_model, train_header_model = canais_secundarios(channels)
     train_df, test_df = train_test_split(df, test_size=0.2, random_state=seed, stratify=df["label"])
     y_tr, y_te = train_df["label"], test_df["label"]
 
@@ -58,14 +66,16 @@ def executar(df, seed):
     return res
 
 
-def main():
-    seeds = [int(s) for s in sys.argv[1:]] or [42]
+def main(seeds, channels):
     df = carregar_dados()
+    if channels != "baseline":
+        from models.features import add_features
+        df = add_features(df)   # estático por linha: sem vazamento entre treino e teste
     resultados = {}
     for s in seeds:
-        resultados[s] = executar(df, s)
+        resultados[s] = executar(df, s, channels)
         os.makedirs("results", exist_ok=True)
-        with open("results/experiment_bert.json", "w") as f:
+        with open(f"results/bert_{channels}.json", "w") as f:
             json.dump(resultados, f, indent=1)
 
     print("\n===== COMBINAÇÕES (média ± desvio padrão sobre %d semente(s)) =====" % len(seeds))
@@ -87,4 +97,8 @@ def main():
 
 
 if __name__ == "__main__":
-    main()
+    ap = argparse.ArgumentParser()
+    ap.add_argument("seeds", nargs="*", type=int, default=[42])
+    ap.add_argument("--channels", choices=["baseline", "extended"], default="extended")
+    a = ap.parse_args()
+    main(a.seeds, a.channels)
